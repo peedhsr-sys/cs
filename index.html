@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>macos</title>
+
+<style>
+/* ================= APPLE/LINUX GLASSMORPHISM UI ================= */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=2564&auto=format&fit=crop') no-repeat center center fixed;
+    background-size: cover;
+    padding: 40px;
+    text-align: center;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    color: #fff;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Glassmorphism Box */
+.box {
+    background: rgba(20, 20, 20, 0.45);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    max-width: 800px;
+    margin: auto;
+    padding: 40px 30px;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+/* User/Apple Icon Profile Image */
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+h2, h3 {
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 15px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+/* Apple Sleek Inputs */
+input, select {
+    width: 90%;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-family: inherit;
+    margin-top: 20px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(0, 0, 0, 0.3);
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+input:focus, select:focus {
+    border: 1px solid #0a84ff;
+    box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.3);
+    background: rgba(0, 0, 0, 0.5);
+}
+
+select option {
+    background: #1c1c1e;
+    color: #fff;
+}
+
+/* MacOS Style Buttons */
+button {
+    padding: 14px 30px;
+    font-size: 16px;
+    font-family: inherit;
+    font-weight: 600;
+    margin-top: 25px;
+    cursor: pointer;
+    background: linear-gradient(180deg, #0a84ff 0%, #0066cc 100%);
+    color: white;
+    border: 1px solid rgba(0,0,0,0.2);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(10, 132, 255, 0.4);
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(10, 132, 255, 0.6);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(1px);
+}
+
+button:disabled {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.3);
+    box-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    cursor: not-allowed;
+}
+
+/* Logout Red Apple Button */
+.logout-btn {
+    background: linear-gradient(180deg, #ff453a 0%, #d70015 100%);
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    margin: 0;
+    padding: 8px 18px;
+    font-size: 13px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(255, 69, 58, 0.3);
+}
+.logout-btn:hover {
+    box-shadow: 0 6px 15px rgba(255, 69, 58, 0.5);
+}
+
+/* MacOS Control Center Style Timer */
+.session-timer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    color: #ff453a;
+    background: rgba(255, 69, 58, 0.15);
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 69, 58, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+/* Segmented Control Tabs (MacOS Style) */
+.nav-tabs {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: rgba(0, 0, 0, 0.3);
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+.nav-tabs span {
+    padding: 10px 20px;
+    background: transparent;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.7);
+    transition: all 0.3s ease;
+}
+.nav-tabs span:hover {
+    color: #fff;
+    background: rgba(255,255,255,0.1);
+}
+.nav-tabs span.active {
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Glassmorphism List for Admin */
+.list-container {
+    text-align: left;
+    max-width: 450px;
+    margin: 25px auto;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+}
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: 15px;
+}
+.list-item:last-child {
+    border-bottom: none;
+}
+.delete-btn {
+    background: rgba(255, 69, 58, 0.2);
+    color: #ff453a;
+    border: 1px solid rgba(255, 69, 58, 0.3);
+    padding: 5px 12px;
+    margin: 0;
+    font-size: 12px;
+    border-radius: 6px;
+    box-shadow: none;
+}
+.delete-btn:hover {
+    background: rgba(255, 69, 58, 0.4);
+    box-shadow: 0 2px 8px rgba(255, 69, 58, 0.3);
+}
+
+/* Context Menu */
+#custom-menu {
+    display: none;
+    position: absolute;
+    background: rgba(30, 30, 30, 0.9);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0px 8px 24px rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.1);
+    z-index: 999999;
+    pointer-events: none;
+    backdrop-filter: blur(10px);
+}
+
+/* ================= NEW MAC STYLE FULL HD ADMIN HEADER ================= */
+.mac-admin-header {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 20px;
+    margin-top: 40px;
+    margin-bottom: 25px;
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    text-align: center;
+}
+.mac-admin-header h2 {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #00f2fe 0%, #4facfe 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin: 10px 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.mac-badge {
+    display: inline-block;
+    background: #0066cc;
+    color: #fff;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 0 12px rgba(0, 102, 204, 0.6);
+}
+</style>
+</head>
+
+<body>
+
+<div id="custom-menu">सुरक्षा के कारण यह विकल्प बंद है।</div>
+
+<div id="mainPortal" class="box">
+    <img src="https://cdn-icons-png.flaticon.com/512/2912/2912301.png" alt="Portal" class="profile-img" style="margin-top: 30px;">
+    <h2>Direct Original Certificate Print</h2>
+    <p style="color: rgba(255,255,255,0.7); font-size: 14px; margin-bottom: 25px;">(For All Districts of Uttar Pradesh)</p>
+
+    <select id="portalType" onchange="validateForm()">
+        <option value="">-- पोर्टल चुनें / Select Portal --</option>
+        <option value="edistrict">e-District Portal</option>
+        <option value="ecitizen">e-Citizen (e-Sathi) Portal</option>
+    </select>
+    <br>
+
+    <select id="certType" onchange="validateForm()">
+        <option value="">-- प्रमाणपत्र चुनें / Select Certificate --</option>
+        <option value="aay">आय प्रमाणपत्र (Income Certificate)</option>
+        <option value="jati">जाति प्रमाणपत्र (Caste Certificate)</option>
+        <option value="niwas">निवास प्रमाणपत्र (Domicile Certificate)</option>
+    </select>
+    <br>
+
+    <input type="text" id="appno" placeholder="Enter Application Number" oninput="validateForm()">
+    <br>
+    
+    <button id="confirmBtn" onclick="openLink()" disabled>Confirm & Open Link</button>
+</div>
+
+<script>
+// ================= प्रिंट फंक्शन कोड =================
+function validateForm() {
+    var portalType = document.getElementById('portalType').value;
+    var certType = document.getElementById('certType').value;
+    var appNo = document.getElementById('appno').value.trim();
+    var btn = document.getElementById('confirmBtn');
+    
+    if (portalType !== "" && certType !== "" && appNo !== "") {
+        btn.disabled = false;
+    } else {
+        btn.disabled = true;
+    }
+}
+
+function openLink() {
+    var portalType = document.getElementById('portalType').value;
+    var certType = document.getElementById('certType').value;
+    var appNo = document.getElementById('appno').value.trim();
+    
+    if (portalType === "" || certType === "" || appNo === "") return;
+    
+    var encodedAppNo = btoa(appNo);
+    var finalUrl = "";
+    
+    if (portalType === "edistrict") {
+        if (certType === "jati") {
+            finalUrl = "https://edistrict.up.gov.in/eDistrict/Certificate/Caste/Forms/printCert.aspx?application_no=" + encodedAppNo;
+        } else if (certType === "aay") {
+            finalUrl = "https://edistrict.up.gov.in/eDistrict/Certificate/INCOME/Forms/printIncomeCert.aspx?application_no=" + encodedAppNo;
+        } else if (certType === "niwas") {
+            finalUrl = "https://edistrict.up.gov.in/eDistrict/Certificate/Domicile/Forms/printDomCert.aspx?application_no=" + encodedAppNo;
+        }
+    } 
+    else if (portalType === "ecitizen") {
+        if (certType === "jati") {
+            finalUrl = "https://esathi.up.gov.in/citizenservices/ServiceEdist/Certificate/Caste/Forms/printCert.aspx?application_no=" + encodedAppNo;
+        } else if (certType === "aay") {
+            finalUrl = "https://esathi.up.gov.in/citizenservices/ServiceEdist/Certificate/INCOME/Forms/printIncomeCert.aspx?application_no=" + encodedAppNo;
+        } else if (certType === "niwas") {
+            finalUrl = "https://esathi.up.gov.in/citizenservices/ServiceEdist/Certificate/Domicile/Forms/printDomCert.aspx?application_no=" + encodedAppNo;
+        }
+    }
+    
+    var windowFeatures = "width=1000,height=750,toolbar=no,menubar=no,scrollbars=yes,resizable=yes,location=no,status=no,directories=no";
+    window.open(finalUrl, 'CertificatePrintWindow', windowFeatures);
+}
+
+// ================= सुरक्षा प्रतिबंध =================
+(function() {
+    var allowedDomain = "peedhsr-sys.github.io";
+    var currentHost = window.location.hostname;
+    
+    if (currentHost !== "" && currentHost !== "localhost" && currentHost !== "127.0.0.1" && !currentHost.includes(allowedDomain)) {
+        document.body.innerHTML = "<h1 style='color:red; margin-top:100px;'>Error: Unauthorized Clone Detected!</h1>";
+        window.location.href = "https://google.com";
+        return;
+    }
+
+    var menu = document.getElementById('custom-menu');
+
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        menu.style.left = e.pageX + 'px';
+        menu.style.top = e.pageY + 'px';
+        menu.style.display = 'block';
+        
+        setTimeout(function() {
+            menu.style.display = 'none';
+        }, 2000);
+    }, true);
+
+    document.addEventListener('click', function() {
+        menu.style.display = 'none';
+    });
+
+    document.addEventListener('keydown', function(e) {
+        if (
+            e.keyCode === 123 || 
+            (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74)) || 
+            (e.ctrlKey && e.keyCode === 85) 
+        ) {
+            e.stopPropagation();
+            e.preventDefault();
+            return false;
+        }
+    }, true);
+
+    setInterval(function() {
+        debugger;
+    }, 100);
+})();
+</script>
+
+</body>
+</html>
